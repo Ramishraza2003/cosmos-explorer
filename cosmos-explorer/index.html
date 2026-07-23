@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmos Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <!-- Start screen -->
+  <div id="start-screen" class="overlay">
+    <div class="start-content">
+      <div class="logo-ring">
+        <div class="logo-core"></div>
+      </div>
+      <h1>Cosmos Explorer</h1>
+      <p class="tagline">Immersive 3D space exploration with procedurally generated universes and spatial audio.</p>
+      <div class="seed-row">
+        <label for="seed-input">Universe Seed</label>
+        <input type="text" id="seed-input" placeholder="Random" maxlength="32" autocomplete="off">
+        <button id="btn-random-seed" class="btn-icon" title="Random seed">&#x21BB;</button>
+      </div>
+      <button id="btn-launch" class="btn-launch">Enter the Void</button>
+      <p class="hint">Click to enable audio &amp; controls · WASD to fly · Shift to boost · Mouse to look</p>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-top">
+      <div class="hud-panel">
+        <span class="label">VELOCITY</span>
+        <span id="hud-velocity" class="value">0.0</span>
+        <span class="unit">km/s</span>
+      </div>
+      <div class="hud-panel center">
+        <span class="label">SECTOR</span>
+        <span id="hud-sector" class="value mono">—</span>
+      </div>
+      <div class="hud-panel right">
+        <span class="label">SEED</span>
+        <span id="hud-seed" class="value mono">—</span>
+      </div>
+    </div>
+
+    <div class="hud-crosshair">
+      <div class="crosshair-ring"></div>
+      <div class="crosshair-dot"></div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="hud-panel">
+        <span class="label">POSITION</span>
+        <span id="hud-position" class="value mono small">0, 0, 0</span>
+      </div>
+      <div class="hud-panel center">
+        <span id="hud-nearest" class="value small">Scanning…</span>
+      </div>
+      <div class="hud-panel right">
+        <span class="label">AUDIO</span>
+        <span id="hud-audio" class="value">Spatial</span>
+      </div>
+    </div>
+
+    <div class="hud-controls">
+      <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move
+      <span class="sep">·</span>
+      <kbd>Shift</kbd> Boost
+      <span class="sep">·</span>
+      <kbd>Space</kbd> Brake
+      <span class="sep">·</span>
+      <kbd>R</kbd> New Universe
+      <span class="sep">·</span>
+      <kbd>Esc</kbd> Menu
+    </div>
+  </div>
+
+  <!-- Pause / menu -->
+  <div id="menu-screen" class="overlay hidden">
+    <div class="menu-content">
+      <h2>Navigation Paused</h2>
+      <button id="btn-resume" class="btn-launch">Resume Flight</button>
+      <button id="btn-regenerate" class="btn-secondary">Generate New Universe</button>
+      <div class="seed-row">
+        <label for="menu-seed-input">Seed</label>
+        <input type="text" id="menu-seed-input" placeholder="Random" maxlength="32" autocomplete="off">
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
